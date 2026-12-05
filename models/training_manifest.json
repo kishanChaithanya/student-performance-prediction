@@ -1,0 +1,218 @@
+{
+  "random_state": 42,
+  "test_size": 0.2,
+  "experiments": {
+    "math": {
+      "full": {
+        "subject": "math",
+        "subject_label": "Mathematics",
+        "experiment": "full",
+        "experiment_label": "Full-Feature Model (with G1 & G2)",
+        "n_train": 316,
+        "n_test": 79,
+        "single_linear_feature": "G2",
+        "single_linear_abs_corr": 0.9079,
+        "preprocessor_path": "models/math/full/preprocessor.joblib",
+        "models": {
+          "simple_linear": {
+            "display_name": "Simple Linear Regression",
+            "model_path": "models/math/full/simple_linear.joblib",
+            "best_params": {},
+            "grid_cv_rmse": null
+          },
+          "multiple_linear": {
+            "display_name": "Multiple Linear Regression",
+            "model_path": "models/math/full/multiple_linear.joblib",
+            "best_params": {},
+            "grid_cv_rmse": null
+          },
+          "ridge": {
+            "display_name": "Ridge Regression",
+            "model_path": "models/math/full/ridge.joblib",
+            "best_params": {
+              "alpha": 32.90344562312668
+            },
+            "grid_cv_rmse": 1.7706773363121093
+          },
+          "lasso": {
+            "display_name": "Lasso Regression",
+            "model_path": "models/math/full/lasso.joblib",
+            "best_params": {
+              "alpha": 0.06210169418915616
+            },
+            "grid_cv_rmse": 1.7196609110047938
+          },
+          "random_forest": {
+            "display_name": "Random Forest Regressor",
+            "model_path": "models/math/full/random_forest.joblib",
+            "best_params": {
+              "max_depth": 10,
+              "max_features": 0.7,
+              "min_samples_leaf": 2,
+              "n_estimators": 300
+            },
+            "grid_cv_rmse": 1.5160606164864041
+          }
+        }
+      },
+      "early": {
+        "subject": "math",
+        "subject_label": "Mathematics",
+        "experiment": "early",
+        "experiment_label": "Early Prediction Model (without G1 & G2)",
+        "n_train": 316,
+        "n_test": 79,
+        "single_linear_feature": "failures",
+        "single_linear_abs_corr": 0.3738,
+        "preprocessor_path": "models/math/early/preprocessor.joblib",
+        "models": {
+          "simple_linear": {
+            "display_name": "Simple Linear Regression",
+            "model_path": "models/math/early/simple_linear.joblib",
+            "best_params": {},
+            "grid_cv_rmse": null
+          },
+          "multiple_linear": {
+            "display_name": "Multiple Linear Regression",
+            "model_path": "models/math/early/multiple_linear.joblib",
+            "best_params": {},
+            "grid_cv_rmse": null
+          },
+          "ridge": {
+            "display_name": "Ridge Regression",
+            "model_path": "models/math/early/ridge.joblib",
+            "best_params": {
+              "alpha": 85.31678524172806
+            },
+            "grid_cv_rmse": 4.132155025085507
+          },
+          "lasso": {
+            "display_name": "Lasso Regression",
+            "model_path": "models/math/early/lasso.joblib",
+            "best_params": {
+              "alpha": 0.08531678524172806
+            },
+            "grid_cv_rmse": 4.166251519596075
+          },
+          "random_forest": {
+            "display_name": "Random Forest Regressor",
+            "model_path": "models/math/early/random_forest.joblib",
+            "best_params": {
+              "max_depth": 6,
+              "max_features": 0.7,
+              "min_samples_leaf": 2,
+              "n_estimators": 150
+            },
+            "grid_cv_rmse": 3.941579992479395
+          }
+        }
+      }
+    },
+    "por": {
+      "full": {
+        "subject": "por",
+        "subject_label": "Portuguese",
+        "experiment": "full",
+        "experiment_label": "Full-Feature Model (with G1 & G2)",
+        "n_train": 519,
+        "n_test": 130,
+        "single_linear_feature": "G2",
+        "single_linear_abs_corr": 0.9148,
+        "preprocessor_path": "models/por/full/preprocessor.joblib",
+        "models": {
+          "simple_linear": {
+            "display_name": "Simple Linear Regression",
+            "model_path": "models/por/full/simple_linear.joblib",
+            "best_params": {},
+            "grid_cv_rmse": null
+          },
+          "multiple_linear": {
+            "display_name": "Multiple Linear Regression",
+            "model_path": "models/por/full/multiple_linear.joblib",
+            "best_params": {},
+            "grid_cv_rmse": null
+          },
+          "ridge": {
+            "display_name": "Ridge Regression",
+            "model_path": "models/por/full/ridge.joblib",
+            "best_params": {
+              "alpha": 52.98316906283707
+            },
+            "grid_cv_rmse": 1.3034153528134904
+          },
+          "lasso": {
+            "display_name": "Lasso Regression",
+            "model_path": "models/por/full/lasso.joblib",
+            "best_params": {
+              "alpha": 0.11721022975334805
+            },
+            "grid_cv_rmse": 1.2808544866767604
+          },
+          "random_forest": {
+            "display_name": "Random Forest Regressor",
+            "model_path": "models/por/full/random_forest.joblib",
+            "best_params": {
+              "max_depth": null,
+              "max_features": 0.7,
+              "min_samples_leaf": 2,
+              "n_estimators": 150
+            },
+            "grid_cv_rmse": 1.2528694908380176
+          }
+        }
+      },
+      "early": {
+        "subject": "por",
+        "subject_label": "Portuguese",
+        "experiment": "early",
+        "experiment_label": "Early Prediction Model (without G1 & G2)",
+        "n_train": 519,
+        "n_test": 130,
+        "single_linear_feature": "failures",
+        "single_linear_abs_corr": 0.3995,
+        "preprocessor_path": "models/por/early/preprocessor.joblib",
+        "models": {
+          "simple_linear": {
+            "display_name": "Simple Linear Regression",
+            "model_path": "models/por/early/simple_linear.joblib",
+            "best_params": {},
+            "grid_cv_rmse": null
+          },
+          "multiple_linear": {
+            "display_name": "Multiple Linear Regression",
+            "model_path": "models/por/early/multiple_linear.joblib",
+            "best_params": {},
+            "grid_cv_rmse": null
+          },
+          "ridge": {
+            "display_name": "Ridge Regression",
+            "model_path": "models/por/early/ridge.joblib",
+            "best_params": {
+              "alpha": 52.98316906283707
+            },
+            "grid_cv_rmse": 2.716294323434493
+          },
+          "lasso": {
+            "display_name": "Lasso Regression",
+            "model_path": "models/por/early/lasso.joblib",
+            "best_params": {
+              "alpha": 0.02395026619987486
+            },
+            "grid_cv_rmse": 2.718966537945408
+          },
+          "random_forest": {
+            "display_name": "Random Forest Regressor",
+            "model_path": "models/por/early/random_forest.joblib",
+            "best_params": {
+              "max_depth": null,
+              "max_features": "sqrt",
+              "min_samples_leaf": 2,
+              "n_estimators": 300
+            },
+            "grid_cv_rmse": 2.6487018268070153
+          }
+        }
+      }
+    }
+  }
+}

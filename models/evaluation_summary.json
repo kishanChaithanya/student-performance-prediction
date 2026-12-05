@@ -1,0 +1,837 @@
+{
+  "eda": {
+    "overlap": {
+      "math_rows": 395,
+      "por_rows": 649,
+      "overlap_rows": 382
+    },
+    "datasets": {
+      "math": {
+        "rows": 395,
+        "columns": 33,
+        "missing_values": 0,
+        "zero_g3_count": 38,
+        "g3_mean": 10.415,
+        "g3_std": 4.581,
+        "g3_median": 11.0,
+        "corr_with_g3": {
+          "G2": 0.9049,
+          "G1": 0.8015,
+          "failures": -0.3604,
+          "Medu": 0.2171,
+          "Fedu": 0.1525,
+          "studytime": 0.0978,
+          "age": -0.1616,
+          "absences": 0.0342,
+          "Dalc": -0.0547,
+          "Walc": -0.0519
+        }
+      },
+      "por": {
+        "rows": 649,
+        "columns": 33,
+        "missing_values": 0,
+        "zero_g3_count": 15,
+        "g3_mean": 11.906,
+        "g3_std": 3.231,
+        "g3_median": 12.0,
+        "corr_with_g3": {
+          "G2": 0.9185,
+          "G1": 0.8264,
+          "failures": -0.3933,
+          "Medu": 0.2402,
+          "Fedu": 0.2118,
+          "studytime": 0.2498,
+          "age": -0.1065,
+          "absences": -0.0914,
+          "Dalc": -0.2047,
+          "Walc": -0.1766
+        }
+      }
+    }
+  },
+  "experiments": {
+    "math": {
+      "full": {
+        "subject_label": "Mathematics",
+        "experiment_label": "Full-Feature Model (with G1 & G2)",
+        "single_linear_feature": "G2",
+        "best_model_key": "random_forest",
+        "best_model_name": "Random Forest Regressor",
+        "best_model_path": "models/math/full/best_model.joblib",
+        "preprocessor_path": "models/math/full/preprocessor.joblib",
+        "models": [
+          {
+            "model_key": "simple_linear",
+            "model_name": "Simple Linear Regression",
+            "MAE": 1.2087,
+            "MSE": 4.2162,
+            "RMSE": 2.0533,
+            "R2": 0.7944,
+            "CV_RMSE_mean": 1.8793,
+            "CV_RMSE_std": 0.443,
+            "CV_R2_mean": 0.8229,
+            "best_params": {},
+            "model_path": "models/math/full/simple_linear.joblib"
+          },
+          {
+            "model_key": "multiple_linear",
+            "model_name": "Multiple Linear Regression",
+            "MAE": 1.6688,
+            "MSE": 5.0545,
+            "RMSE": 2.2482,
+            "R2": 0.7535,
+            "CV_RMSE_mean": 1.8968,
+            "CV_RMSE_std": 0.255,
+            "CV_R2_mean": 0.8198,
+            "best_params": {},
+            "model_path": "models/math/full/multiple_linear.joblib"
+          },
+          {
+            "model_key": "ridge",
+            "model_name": "Ridge Regression",
+            "MAE": 1.5204,
+            "MSE": 4.7129,
+            "RMSE": 2.1709,
+            "R2": 0.7702,
+            "CV_RMSE_mean": 1.7707,
+            "CV_RMSE_std": 0.3209,
+            "CV_R2_mean": 0.8427,
+            "best_params": {
+              "alpha": 32.90344562312668
+            },
+            "model_path": "models/math/full/ridge.joblib"
+          },
+          {
+            "model_key": "lasso",
+            "model_name": "Lasso Regression",
+            "MAE": 1.3929,
+            "MSE": 4.1835,
+            "RMSE": 2.0454,
+            "R2": 0.796,
+            "CV_RMSE_mean": 1.7197,
+            "CV_RMSE_std": 0.3554,
+            "CV_R2_mean": 0.8515,
+            "best_params": {
+              "alpha": 0.06210169418915616
+            },
+            "model_path": "models/math/full/lasso.joblib"
+          },
+          {
+            "model_key": "random_forest",
+            "model_name": "Random Forest Regressor",
+            "MAE": 1.162,
+            "MSE": 3.7432,
+            "RMSE": 1.9347,
+            "R2": 0.8174,
+            "CV_RMSE_mean": 1.5161,
+            "CV_RMSE_std": 0.3933,
+            "CV_R2_mean": 0.8858,
+            "best_params": {
+              "max_depth": 10,
+              "max_features": 0.7,
+              "min_samples_leaf": 2,
+              "n_estimators": 300
+            },
+            "model_path": "models/math/full/random_forest.joblib"
+          }
+        ],
+        "top_feature_importances": [
+          {
+            "feature": "G2",
+            "importance": 0.4181,
+            "direction": "non-linear",
+            "raw_value": 0.4181
+          },
+          {
+            "feature": "prev_grade_avg",
+            "importance": 0.3286,
+            "direction": "non-linear",
+            "raw_value": 0.3286
+          },
+          {
+            "feature": "absences_log",
+            "importance": 0.0558,
+            "direction": "non-linear",
+            "raw_value": 0.0558
+          },
+          {
+            "feature": "absences",
+            "importance": 0.0543,
+            "direction": "non-linear",
+            "raw_value": 0.0543
+          },
+          {
+            "feature": "G1",
+            "importance": 0.0456,
+            "direction": "non-linear",
+            "raw_value": 0.0456
+          },
+          {
+            "feature": "grade_trend",
+            "importance": 0.0197,
+            "direction": "non-linear",
+            "raw_value": 0.0197
+          },
+          {
+            "feature": "reason_home",
+            "importance": 0.0104,
+            "direction": "non-linear",
+            "raw_value": 0.0104
+          },
+          {
+            "feature": "age",
+            "importance": 0.0098,
+            "direction": "non-linear",
+            "raw_value": 0.0098
+          },
+          {
+            "feature": "reason_course",
+            "importance": 0.0042,
+            "direction": "non-linear",
+            "raw_value": 0.0042
+          },
+          {
+            "feature": "health",
+            "importance": 0.0034,
+            "direction": "non-linear",
+            "raw_value": 0.0034
+          },
+          {
+            "feature": "schoolsup_no",
+            "importance": 0.0032,
+            "direction": "non-linear",
+            "raw_value": 0.0032
+          },
+          {
+            "feature": "romantic_no",
+            "importance": 0.0031,
+            "direction": "non-linear",
+            "raw_value": 0.0031
+          }
+        ],
+        "top_f_regression_features": [
+          {
+            "feature": "G2",
+            "f_score": 1473.4016,
+            "p_value": 0.0
+          },
+          {
+            "feature": "prev_grade_avg",
+            "f_score": 1222.3404,
+            "p_value": 0.0
+          },
+          {
+            "feature": "G1",
+            "f_score": 526.8431,
+            "p_value": 0.0
+          },
+          {
+            "feature": "grade_trend",
+            "f_score": 65.6066,
+            "p_value": 0.0
+          },
+          {
+            "feature": "failures",
+            "f_score": 50.9902,
+            "p_value": 0.0
+          },
+          {
+            "feature": "has_past_failures",
+            "f_score": 45.8114,
+            "p_value": 0.0
+          },
+          {
+            "feature": "Medu",
+            "f_score": 15.3622,
+            "p_value": 0.0001
+          },
+          {
+            "feature": "parent_edu_max",
+            "f_score": 15.3251,
+            "p_value": 0.0001
+          },
+          {
+            "feature": "absences_log",
+            "f_score": 15.2651,
+            "p_value": 0.0001
+          },
+          {
+            "feature": "higher_no",
+            "f_score": 15.0858,
+            "p_value": 0.0001
+          }
+        ]
+      },
+      "early": {
+        "subject_label": "Mathematics",
+        "experiment_label": "Early Prediction Model (without G1 & G2)",
+        "single_linear_feature": "failures",
+        "best_model_key": "random_forest",
+        "best_model_name": "Random Forest Regressor",
+        "best_model_path": "models/math/early/best_model.joblib",
+        "preprocessor_path": "models/math/early/preprocessor.joblib",
+        "models": [
+          {
+            "model_key": "simple_linear",
+            "model_name": "Simple Linear Regression",
+            "MAE": 3.4755,
+            "MSE": 18.8756,
+            "RMSE": 4.3446,
+            "R2": 0.0795,
+            "CV_RMSE_mean": 4.2632,
+            "CV_RMSE_std": 0.5304,
+            "CV_R2_mean": 0.0881,
+            "best_params": {},
+            "model_path": "models/math/early/simple_linear.joblib"
+          },
+          {
+            "model_key": "multiple_linear",
+            "model_name": "Multiple Linear Regression",
+            "MAE": 3.3774,
+            "MSE": 17.0116,
+            "RMSE": 4.1245,
+            "R2": 0.1704,
+            "CV_RMSE_mean": 4.4296,
+            "CV_RMSE_std": 0.3654,
+            "CV_R2_mean": -0.0251,
+            "best_params": {},
+            "model_path": "models/math/early/multiple_linear.joblib"
+          },
+          {
+            "model_key": "ridge",
+            "model_name": "Ridge Regression",
+            "MAE": 3.2861,
+            "MSE": 16.7444,
+            "RMSE": 4.092,
+            "R2": 0.1834,
+            "CV_RMSE_mean": 4.1322,
+            "CV_RMSE_std": 0.3828,
+            "CV_R2_mean": 0.1363,
+            "best_params": {
+              "alpha": 85.31678524172806
+            },
+            "model_path": "models/math/early/ridge.joblib"
+          },
+          {
+            "model_key": "lasso",
+            "model_name": "Lasso Regression",
+            "MAE": 3.3395,
+            "MSE": 17.1138,
+            "RMSE": 4.1369,
+            "R2": 0.1654,
+            "CV_RMSE_mean": 4.1663,
+            "CV_RMSE_std": 0.3806,
+            "CV_R2_mean": 0.1201,
+            "best_params": {
+              "alpha": 0.08531678524172806
+            },
+            "model_path": "models/math/early/lasso.joblib"
+          },
+          {
+            "model_key": "random_forest",
+            "model_name": "Random Forest Regressor",
+            "MAE": 3.1931,
+            "MSE": 15.6588,
+            "RMSE": 3.9571,
+            "R2": 0.2363,
+            "CV_RMSE_mean": 3.9416,
+            "CV_RMSE_std": 0.3384,
+            "CV_R2_mean": 0.2093,
+            "best_params": {
+              "max_depth": 6,
+              "max_features": 0.7,
+              "min_samples_leaf": 2,
+              "n_estimators": 150
+            },
+            "model_path": "models/math/early/random_forest.joblib"
+          }
+        ],
+        "top_feature_importances": [
+          {
+            "feature": "absences",
+            "importance": 0.1312,
+            "direction": "non-linear",
+            "raw_value": 0.1312
+          },
+          {
+            "feature": "absences_log",
+            "importance": 0.1079,
+            "direction": "non-linear",
+            "raw_value": 0.1079
+          },
+          {
+            "feature": "failures",
+            "importance": 0.1066,
+            "direction": "non-linear",
+            "raw_value": 0.1066
+          },
+          {
+            "feature": "has_past_failures",
+            "importance": 0.0858,
+            "direction": "non-linear",
+            "raw_value": 0.0858
+          },
+          {
+            "feature": "health",
+            "importance": 0.0436,
+            "direction": "non-linear",
+            "raw_value": 0.0436
+          },
+          {
+            "feature": "study_to_freetime_ratio",
+            "importance": 0.0367,
+            "direction": "non-linear",
+            "raw_value": 0.0367
+          },
+          {
+            "feature": "age",
+            "importance": 0.0349,
+            "direction": "non-linear",
+            "raw_value": 0.0349
+          },
+          {
+            "feature": "goout",
+            "importance": 0.0335,
+            "direction": "non-linear",
+            "raw_value": 0.0335
+          },
+          {
+            "feature": "parent_edu_avg",
+            "importance": 0.0233,
+            "direction": "non-linear",
+            "raw_value": 0.0233
+          },
+          {
+            "feature": "traveltime",
+            "importance": 0.0195,
+            "direction": "non-linear",
+            "raw_value": 0.0195
+          },
+          {
+            "feature": "total_alcohol",
+            "importance": 0.0192,
+            "direction": "non-linear",
+            "raw_value": 0.0192
+          },
+          {
+            "feature": "freetime",
+            "importance": 0.0173,
+            "direction": "non-linear",
+            "raw_value": 0.0173
+          }
+        ],
+        "top_f_regression_features": [
+          {
+            "feature": "failures",
+            "f_score": 50.9902,
+            "p_value": 0.0
+          },
+          {
+            "feature": "has_past_failures",
+            "f_score": 45.8114,
+            "p_value": 0.0
+          },
+          {
+            "feature": "Medu",
+            "f_score": 15.3622,
+            "p_value": 0.0001
+          },
+          {
+            "feature": "parent_edu_max",
+            "f_score": 15.3251,
+            "p_value": 0.0001
+          },
+          {
+            "feature": "absences_log",
+            "f_score": 15.2651,
+            "p_value": 0.0001
+          },
+          {
+            "feature": "higher_no",
+            "f_score": 15.0858,
+            "p_value": 0.0001
+          },
+          {
+            "feature": "higher_yes",
+            "f_score": 15.0858,
+            "p_value": 0.0001
+          },
+          {
+            "feature": "parent_edu_avg",
+            "f_score": 12.4742,
+            "p_value": 0.0005
+          },
+          {
+            "feature": "paid_no",
+            "f_score": 8.2893,
+            "p_value": 0.0043
+          },
+          {
+            "feature": "paid_yes",
+            "f_score": 8.2893,
+            "p_value": 0.0043
+          }
+        ]
+      }
+    },
+    "por": {
+      "full": {
+        "subject_label": "Portuguese",
+        "experiment_label": "Full-Feature Model (with G1 & G2)",
+        "single_linear_feature": "G2",
+        "best_model_key": "simple_linear",
+        "best_model_name": "Simple Linear Regression",
+        "best_model_path": "models/por/full/best_model.joblib",
+        "preprocessor_path": "models/por/full/preprocessor.joblib",
+        "models": [
+          {
+            "model_key": "simple_linear",
+            "model_name": "Simple Linear Regression",
+            "MAE": 0.7306,
+            "MSE": 1.2793,
+            "RMSE": 1.1311,
+            "R2": 0.8688,
+            "CV_RMSE_mean": 1.2938,
+            "CV_RMSE_std": 0.2612,
+            "CV_R2_mean": 0.836,
+            "best_params": {},
+            "model_path": "models/por/full/simple_linear.joblib"
+          },
+          {
+            "model_key": "multiple_linear",
+            "model_name": "Multiple Linear Regression",
+            "MAE": 0.7805,
+            "MSE": 1.5324,
+            "RMSE": 1.2379,
+            "R2": 0.8429,
+            "CV_RMSE_mean": 1.3324,
+            "CV_RMSE_std": 0.2523,
+            "CV_R2_mean": 0.8259,
+            "best_params": {},
+            "model_path": "models/por/full/multiple_linear.joblib"
+          },
+          {
+            "model_key": "ridge",
+            "model_name": "Ridge Regression",
+            "MAE": 0.7163,
+            "MSE": 1.3629,
+            "RMSE": 1.1674,
+            "R2": 0.8602,
+            "CV_RMSE_mean": 1.3034,
+            "CV_RMSE_std": 0.2763,
+            "CV_R2_mean": 0.8336,
+            "best_params": {
+              "alpha": 52.98316906283707
+            },
+            "model_path": "models/por/full/ridge.joblib"
+          },
+          {
+            "model_key": "lasso",
+            "model_name": "Lasso Regression",
+            "MAE": 0.7014,
+            "MSE": 1.2891,
+            "RMSE": 1.1354,
+            "R2": 0.8678,
+            "CV_RMSE_mean": 1.2809,
+            "CV_RMSE_std": 0.2737,
+            "CV_R2_mean": 0.8398,
+            "best_params": {
+              "alpha": 0.11721022975334805
+            },
+            "model_path": "models/por/full/lasso.joblib"
+          },
+          {
+            "model_key": "random_forest",
+            "model_name": "Random Forest Regressor",
+            "MAE": 0.7583,
+            "MSE": 1.5851,
+            "RMSE": 1.259,
+            "R2": 0.8375,
+            "CV_RMSE_mean": 1.2529,
+            "CV_RMSE_std": 0.2327,
+            "CV_R2_mean": 0.8438,
+            "best_params": {
+              "max_depth": null,
+              "max_features": 0.7,
+              "min_samples_leaf": 2,
+              "n_estimators": 150
+            },
+            "model_path": "models/por/full/random_forest.joblib"
+          }
+        ],
+        "top_feature_importances": [
+          {
+            "feature": "G2",
+            "importance": 2.9679,
+            "direction": "positive",
+            "raw_value": 2.9679
+          }
+        ],
+        "top_f_regression_features": [
+          {
+            "feature": "G2",
+            "f_score": 2651.1658,
+            "p_value": 0.0
+          },
+          {
+            "feature": "prev_grade_avg",
+            "f_score": 2315.5975,
+            "p_value": 0.0
+          },
+          {
+            "feature": "G1",
+            "f_score": 1079.871,
+            "p_value": 0.0
+          },
+          {
+            "feature": "has_past_failures",
+            "f_score": 134.5547,
+            "p_value": 0.0
+          },
+          {
+            "feature": "failures",
+            "f_score": 98.2048,
+            "p_value": 0.0
+          },
+          {
+            "feature": "school_GP",
+            "f_score": 62.5363,
+            "p_value": 0.0
+          },
+          {
+            "feature": "school_MS",
+            "f_score": 62.5363,
+            "p_value": 0.0
+          },
+          {
+            "feature": "higher_yes",
+            "f_score": 59.5851,
+            "p_value": 0.0
+          },
+          {
+            "feature": "higher_no",
+            "f_score": 59.5851,
+            "p_value": 0.0
+          },
+          {
+            "feature": "grade_trend",
+            "f_score": 46.0258,
+            "p_value": 0.0
+          }
+        ]
+      },
+      "early": {
+        "subject_label": "Portuguese",
+        "experiment_label": "Early Prediction Model (without G1 & G2)",
+        "single_linear_feature": "failures",
+        "best_model_key": "random_forest",
+        "best_model_name": "Random Forest Regressor",
+        "best_model_path": "models/por/early/best_model.joblib",
+        "preprocessor_path": "models/por/early/preprocessor.joblib",
+        "models": [
+          {
+            "model_key": "simple_linear",
+            "model_name": "Simple Linear Regression",
+            "MAE": 2.2554,
+            "MSE": 8.7222,
+            "RMSE": 2.9533,
+            "R2": 0.1056,
+            "CV_RMSE_mean": 2.9746,
+            "CV_RMSE_std": 0.3352,
+            "CV_R2_mean": 0.1327,
+            "best_params": {},
+            "model_path": "models/por/early/simple_linear.joblib"
+          },
+          {
+            "model_key": "multiple_linear",
+            "model_name": "Multiple Linear Regression",
+            "MAE": 2.1633,
+            "MSE": 8.4007,
+            "RMSE": 2.8984,
+            "R2": 0.1385,
+            "CV_RMSE_mean": 2.7517,
+            "CV_RMSE_std": 0.3074,
+            "CV_R2_mean": 0.2452,
+            "best_params": {},
+            "model_path": "models/por/early/multiple_linear.joblib"
+          },
+          {
+            "model_key": "ridge",
+            "model_name": "Ridge Regression",
+            "MAE": 2.0412,
+            "MSE": 7.761,
+            "RMSE": 2.7859,
+            "R2": 0.2041,
+            "CV_RMSE_mean": 2.7163,
+            "CV_RMSE_std": 0.3093,
+            "CV_R2_mean": 0.2696,
+            "best_params": {
+              "alpha": 52.98316906283707
+            },
+            "model_path": "models/por/early/ridge.joblib"
+          },
+          {
+            "model_key": "lasso",
+            "model_name": "Lasso Regression",
+            "MAE": 2.0609,
+            "MSE": 7.8246,
+            "RMSE": 2.7972,
+            "R2": 0.1976,
+            "CV_RMSE_mean": 2.719,
+            "CV_RMSE_std": 0.3094,
+            "CV_R2_mean": 0.2652,
+            "best_params": {
+              "alpha": 0.02395026619987486
+            },
+            "model_path": "models/por/early/lasso.joblib"
+          },
+          {
+            "model_key": "random_forest",
+            "model_name": "Random Forest Regressor",
+            "MAE": 1.9701,
+            "MSE": 7.5881,
+            "RMSE": 2.7547,
+            "R2": 0.2219,
+            "CV_RMSE_mean": 2.6487,
+            "CV_RMSE_std": 0.3559,
+            "CV_R2_mean": 0.3139,
+            "best_params": {
+              "max_depth": null,
+              "max_features": "sqrt",
+              "min_samples_leaf": 2,
+              "n_estimators": 300
+            },
+            "model_path": "models/por/early/random_forest.joblib"
+          }
+        ],
+        "top_feature_importances": [
+          {
+            "feature": "has_past_failures",
+            "importance": 0.0757,
+            "direction": "non-linear",
+            "raw_value": 0.0757
+          },
+          {
+            "feature": "failures",
+            "importance": 0.0733,
+            "direction": "non-linear",
+            "raw_value": 0.0733
+          },
+          {
+            "feature": "study_to_freetime_ratio",
+            "importance": 0.0438,
+            "direction": "non-linear",
+            "raw_value": 0.0438
+          },
+          {
+            "feature": "total_alcohol",
+            "importance": 0.0421,
+            "direction": "non-linear",
+            "raw_value": 0.0421
+          },
+          {
+            "feature": "school_GP",
+            "importance": 0.0337,
+            "direction": "non-linear",
+            "raw_value": 0.0337
+          },
+          {
+            "feature": "absences",
+            "importance": 0.0314,
+            "direction": "non-linear",
+            "raw_value": 0.0314
+          },
+          {
+            "feature": "parent_edu_avg",
+            "importance": 0.0309,
+            "direction": "non-linear",
+            "raw_value": 0.0309
+          },
+          {
+            "feature": "school_MS",
+            "importance": 0.0309,
+            "direction": "non-linear",
+            "raw_value": 0.0309
+          },
+          {
+            "feature": "Dalc",
+            "importance": 0.0288,
+            "direction": "non-linear",
+            "raw_value": 0.0288
+          },
+          {
+            "feature": "absences_log",
+            "importance": 0.0284,
+            "direction": "non-linear",
+            "raw_value": 0.0284
+          },
+          {
+            "feature": "Fedu",
+            "importance": 0.0263,
+            "direction": "non-linear",
+            "raw_value": 0.0263
+          },
+          {
+            "feature": "goout",
+            "importance": 0.026,
+            "direction": "non-linear",
+            "raw_value": 0.026
+          }
+        ],
+        "top_f_regression_features": [
+          {
+            "feature": "has_past_failures",
+            "f_score": 134.5547,
+            "p_value": 0.0
+          },
+          {
+            "feature": "failures",
+            "f_score": 98.2048,
+            "p_value": 0.0
+          },
+          {
+            "feature": "school_GP",
+            "f_score": 62.5363,
+            "p_value": 0.0
+          },
+          {
+            "feature": "school_MS",
+            "f_score": 62.5363,
+            "p_value": 0.0
+          },
+          {
+            "feature": "higher_yes",
+            "f_score": 59.5851,
+            "p_value": 0.0
+          },
+          {
+            "feature": "higher_no",
+            "f_score": 59.5851,
+            "p_value": 0.0
+          },
+          {
+            "feature": "parent_edu_avg",
+            "f_score": 35.4858,
+            "p_value": 0.0
+          },
+          {
+            "feature": "parent_edu_max",
+            "f_score": 35.4683,
+            "p_value": 0.0
+          },
+          {
+            "feature": "studytime",
+            "f_score": 33.9898,
+            "p_value": 0.0
+          },
+          {
+            "feature": "Medu",
+            "f_score": 32.0791,
+            "p_value": 0.0
+          }
+        ]
+      }
+    }
+  }
+}
